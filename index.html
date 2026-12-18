@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Miss You ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#100d2c,#30204d,#572b59);
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+section{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:35px 18px;
+ position:relative;
+}
+
+.hidden{display:none!important}
+
+.content{width:100%;max-width:750px;position:relative;z-index:2}
+
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#ffc5e3 1px,transparent 1px);
+ background-size:80px 80px,120px 120px;
+ animation:twinkle 5s infinite alternate;
+ z-index:0;
+}
+
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+.logo{
+ width:105px;height:105px;
+ margin:0 auto 22px;
+ border-radius:50%;
+ border:3px solid #ffb5d5;
+ display:flex;justify-content:center;align-items:center;
+ font-size:43px;
+ background:linear-gradient(135deg,#ff8cbe,#9c6bd9);
+ box-shadow:0 0 30px #ff82bd;
+ animation:float 3s infinite ease-in-out;
+}
+
+.logo small{font-size:11px;display:block}
+
+@keyframes float{50%{transform:translateY(-12px)}}
+
+h1{
+ font-size:clamp(42px,9vw,75px);
+ color:#ffb5d5;
+ text-shadow:0 0 25px #ff72b5;
+ margin:20px 0;
+}
+
+h2{color:#ffc5df;font-size:30px;margin-bottom:22px}
+
+p{font-size:18px;line-height:1.9}
+
+button{
+ border:none;padding:14px 27px;border-radius:30px;
+ background:linear-gradient(45deg,#ff72ad,#c77dff);
+ color:white;font-size:16px;cursor:pointer;margin:15px 7px;
+ box-shadow:0 0 20px #ff72ad66;transition:.3s;
+}
+button:hover{transform:scale(1.07)}
+
+.card{
+ background:#ffffff12;border:1px solid #ffffff35;
+ backdrop-filter:blur(12px);padding:28px;
+ border-radius:25px;margin:20px auto;
+ box-shadow:0 0 30px #ff8ac633;
+}
+
+.letter{text-align:left;line-height:2;font-size:18px}
+.letter span{color:#ffafd2}
+
+.moon{font-size:85px;animation:float 3s infinite}
+
+.bigmiss{
+ font-size:clamp(45px,10vw,85px);
+ color:#ffb5d5;text-shadow:0 0 30px #ff5ba7;
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+/* PHOTO GALLERY */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ margin:25px 0;
+}
+
+.photo{
+ background:#ffffff14;
+ border:1px solid #ffc5df66;
+ border-radius:18px;
+ padding:10px;
+ box-shadow:0 0 20px #ff82bd33;
+ transition:.4s;
+}
+
+.photo:hover{transform:translateY(-8px) rotate(-1deg)}
+
+.photo img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ border-radius:13px;
+ display:block;
+}
+
+.photo p{
+ font-size:15px;
+ color:#ffd6e8;
+ padding:10px 3px 3px;
+}
+
+.heart{
+ position:fixed;bottom:-30px;font-size:24px;
+ animation:rise 7s linear forwards;z-index:5;
+ pointer-events:none;
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+footer{padding:25px;color:#e8c4e2}
+
+@media(max-width:500px){
+ .gallery{grid-template-columns:1fr 1fr;gap:10px}
+ .photo img{height:145px}
+ .card{padding:20px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<!-- OPENING -->
+<section id="home">
+<div class="content">
+
+ <div class="logo">
+   ❤️
+   <small>FOREVER</small>
+ </div>
+
+ <div class="moon">🌙</div>
+ <p>Somewhere under this same sky...</p>
+ <h1>I MISS YOU ❤️</h1>
+ <p>Different places. Different skies.<br>But one special connection.</p>
+
+ <button onclick="showSection('story')">Open My Heart 💌</button>
+</div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="hidden">
+<div class="content">
+ <h2>Even Though We Are Far Apart 🌍</h2>
+ <div class="card">
+  <p>
+   Distance can keep two people in different places,
+   but it cannot erase the beautiful memories they share.
+   <br><br>
+   Some days are happy, some days feel a little empty.
+   But there is always a special person who makes
+   an ordinary day feel meaningful.
+   <br><br>
+   No matter how many miles are between us,
+   you are remembered in the smallest moments. ❤️
+  </p>
+ </div>
+ <button onclick="showSection('miss')">Next Surprise 💗</button>
+</div>
+</section>
+
+<!-- MISS YOU -->
+<section id="miss" class="hidden">
+<div class="content">
+ <div class="bigmiss">MISS YOU 🥺</div>
+ <div class="card">
+  <h2>Do You Know What I Miss?</h2>
+  <p>
+   I miss our conversations...<br>
+   I miss the little jokes...<br>
+   I miss those random moments...<br>
+   I miss sharing every small thing...<br>
+   I miss the comfort of knowing you're near.
+   <br><br>
+   Sometimes, even a simple "How are you?"
+   means more than a thousand words.
+  </p>
+ </div>
+ <button onclick="showSection('photos')">Our Memories 📸</button>
+</div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="photos" class="hidden">
+<div class="content">
+ <h2>Our Beautiful Memories 📸</h2>
+ <p>Every picture has a little story... ❤️</p>
+
+ <div class="gallery">
+
+  <!-- Replace photo1.jpg with your image filename -->
+  <div class="photo">
+   <img src="photo1.jpg" alt="Our memory 1">
+   <p>That beautiful moment ❤️</p>
+  </div>
+
+  <div class="photo">
+   <img src="photo2.jpg" alt="Our memory 2">
+   <p>One of my favourites 🥰</p>
+  </div>
+
+  <div class="photo">
+   <img src="photo3.jpg" alt="Our memory 3">
+   <p>Memories I treasure 💗</p>
+  </div>
+
+  <div class="photo">
+   <img src="photo4.jpg" alt="Our memory 4">
+   <p>Wish we could relive it 🌸</p>
+  </div>
+
+ </div>
+
+ <button onclick="showSection('letter')">Read My Letter 💌</button>
+</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="hidden">
+<div class="content">
+ <h2>A Letter From My Heart 💗</h2>
+ <div class="card letter">
+
+  My dear special person,<br><br>
+
+  నీతో మాట్లాడిన చిన్న చిన్న క్షణాలు కూడా
+  నాకు ఎంతో ప్రత్యేకమైనవి.
+  <br><br>
+
+  రోజులో ఎంత బిజీగా ఉన్నా,
+  ఏదో ఒక సమయంలో నీ గుర్తు వస్తుంది.
+  నీ మాటలు, నీ నవ్వు, నీతో పంచుకున్న
+  చిన్న చిన్న విషయాలు మనసులో మెదులుతుంటాయి.
+  <br><br>
+
+  కొన్నిసార్లు నువ్వు పక్కన ఉంటే బాగుండేది
+  అనిపిస్తుంది. ఏదైనా సంతోషం వచ్చినా,
+  ఏదైనా బాధ కలిగినా నీతో చెప్పుకోవాలనిపిస్తుంది.
+  <br><br>
+
+  దూరం మన మధ్య ఉండొచ్చు...
+  కానీ మన జ్ఞాపకాలు మాత్రం ఎప్పుడూ దగ్గరగానే ఉంటాయి.
+  <br><br>
+
+  ఒక్క విషయం మాత్రం చెప్పాలనుకుంటున్నాను...
+  <span>I MISS YOU SO MUCH ❤️</span>
+  <br><br>
+
+  Take care, keep smiling and never forget
+  that someone is wishing you happiness
+  every single day.
+  <br><br>
+
+  With lots of love ❤️
+
+ </div>
+ <button onclick="showSection('hug')">One More Surprise 🫂</button>
+</div>
+</section>
+
+<!-- HUG -->
+<section id="hug" class="hidden">
+<div class="content">
+ <div style="font-size:100px">🫂</div>
+ <h2>A Virtual Hug For You</h2>
+ <div class="card">
+  <p>
+   If I could send one thing through this screen,
+   it would be a warm hug.
+   <br><br>
+   Until the day we meet again,
+   let this little hug remind you
+   that you are special. ❤️
+  </p>
+ </div>
+ <button onclick="hug()">Send Me A Hug ❤️</button>
+ <button onclick="showSection('final')">Final Message 🌙</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+<div class="content">
+
+ <div class="logo">
+  💗
+  <small>ALWAYS</small>
+ </div>
+
+ <div class="moon">🌙</div>
+ <h1>I MISS YOU ❤️</h1>
+
+ <div class="card">
+  <h2>Until We Meet Again...</h2>
+  <p>
+   One sky above us.<br>
+   Two places between us.<br>
+   Countless memories within us.
+   <br><br>
+   Distance is only a part of our story,
+   not the whole story.
+   <br><br>
+   Until our next beautiful moment...
+   <br><br>
+   <span style="color:#ffafd2;font-size:24px">
+    YOU ARE MISSED. YOU ARE REMEMBERED. ❤️
+   </span>
+  </p>
+ </div>
+
+ <button onclick="hearts()">Send Lots Of Love 💕</button>
+</div>
+</section>
+
+<footer>Made with love ❤️ | A little surprise across the distance</footer>
+
+<script>
+function showSection(id){
+ document.querySelectorAll("section").forEach(section=>{
+  section.classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function hearts(){
+ for(let i=0;i<45;i++) createHeart();
+}
+
+function hug(){
+ hearts();
+ alert("Sending you a big virtual hug! 🫂❤️");
+}
+
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML=["❤️","💗","💕","💖","🌸"][Math.floor(Math.random()*5)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),8000);
+}
+
+setInterval(()=>{
+ if(!document.hidden) createHeart();
+},1500);
+</script>
+
+</body>
+</html>
